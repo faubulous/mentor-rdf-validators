@@ -1,0 +1,59 @@
+{
+  "name": "@faubulous/mentor-rdf-validators",
+  "description": "A SHACL Core validator for the Mentor RDF toolkit.",
+  "keywords": [
+    "rdf",
+    "shacl",
+    "validation",
+    "validator",
+    "shapes",
+    "typescript"
+  ],
+  "version": "0.1.0",
+  "private": false,
+  "author": {
+    "name": "Sebastian Faubel"
+  },
+  "license": "LGPL-2.1-or-later",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faubulous/mentor-rdf-validators.git"
+  },
+  "bugs": {
+    "url": "https://github.com/faubulous/mentor-rdf-validators/issues"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.spec.json",
+    "build": "tsc",
+    "check:pack": "npm pack --dry-run",
+    "ci:quality": "npm run typecheck && npm test && npm run build && npm run check:pack",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "rdf-data-factory": "^2.1.0",
+    "@rdfjs/types": "^2.0.1"
+  },
+  "devDependencies": {
+    "@faubulous/mentor-rdf-parsers": "^2.7.0",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "rdf-stores": "^2.1.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11"
+  }
+}
